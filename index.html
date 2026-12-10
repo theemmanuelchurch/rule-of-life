@@ -8,6 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* VOICE: quiet, warm, unhurried — a retreat workbook, not a productivity app
+   IDEA: a garden trellis; practices grow on it around the love of God at the center
+   PICTURE: the live worksheet — four beds on a lattice joined to the center
+   COLOUR and TYPE: white ground, deep vine green, leaf green, wood lattice, gold for joy; Young Serif + Figtree
+   LAYOUT: title, the worksheet as picture, then steps in a calm column, then the finished rule */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1711);--ink:light-dark(#16241a,#e6efe4);--mute:light-dark(#566357,#a4b3a5);--vine:light-dark(#1f5130,#9fd36a);--leaf:light-dark(#7cb83c,#6fa834);--bed:light-dark(#f1f6ec,#16241a);--line:light-dark(#d9e3d2,#2a3a2d);--wood:light-dark(#c89a63,#8c6a42);--gold:light-dark(#c98a06,#f0bb3c);--warn:light-dark(#8a3b12,#f2a77c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -31,7 +36,7 @@ button.solid{background:var(--vine);color:var(--bg)}
 .top .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 40px;align-items:end}
 .top h1{font-size:clamp(34px,5vw,52px)}
 .top p{margin:12px 0 0;max-width:60ch;opacity:.9}
-.season{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.season{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .season label{font-size:14px;font-weight:600}
 .season input,.season select{background:transparent;border-color:color-mix(in srgb,var(--bg) 45%,transparent);color:var(--bg);margin-top:4px}
 .season select option{color:#16241a}
