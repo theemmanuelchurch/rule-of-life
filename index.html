@@ -4,15 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rule of Life builder</title>
-<meta name="claude:search" content="An interactive Rule of Life builder that walks through five reflective steps: listing what delights you, what to limit, the hard have-to's of the season, filling a four-part worksheet of prayer, rest, relationships and work around the love of God, and closing reflection questions. It looks like a green four-part worksheet joined to a center box with a live summary you can copy. Also called a spiritual rhythms planner or rule of life worksheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: quiet, warm, unhurried — a retreat workbook, not a productivity app
-   IDEA: a garden trellis; practices grow on it around the love of God at the center
-   PICTURE: the live worksheet — four beds on a lattice joined to the center
-   COLOUR and TYPE: white ground, deep vine green, leaf green, wood lattice, gold for joy; Young Serif + Figtree
-   LAYOUT: title, the worksheet as picture, then steps in a calm column, then the finished rule */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1711);--ink:light-dark(#16241a,#e6efe4);--mute:light-dark(#566357,#a4b3a5);--vine:light-dark(#1f5130,#9fd36a);--leaf:light-dark(#7cb83c,#6fa834);--bed:light-dark(#f1f6ec,#16241a);--line:light-dark(#d9e3d2,#2a3a2d);--wood:light-dark(#c89a63,#8c6a42);--gold:light-dark(#c98a06,#f0bb3c);--warn:light-dark(#8a3b12,#f2a77c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -68,6 +62,46 @@ button.solid{background:var(--vine);color:var(--bg)}
 </nav>
 
 <style>
+.steps .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.step h2{font-size:28px;margin-bottom:6px}
+.step p.g{color:var(--mute);margin:0 0 14px;max-width:62ch}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.list{list-style:none;margin:12px 0 0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.list li select{width:auto;min-height:38px;padding:4px 8px;font-size:14px}
+.ideas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ideas button{min-height:36px;padding:4px 12px;font-size:14px;font-weight:500;border-color:var(--line);color:var(--mute)}
+.kind{font-size:13px;font-weight:700;color:var(--warn);white-space:nowrap}
+.steps .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}
+.s5 .wrap{grid-template-columns:1fr}
+#refl{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1100px){.steps .wrap{grid-template-columns:1fr}#refl{grid-template-columns:1fr}}
+</style>
+<section class="band steps">
+  <div class="wrap">
+    <div class="step" id="step1">
+      <div class="eyebrow">Step 1</div><h2>What fills you with delight?</h2>
+      <p class="g">Everything you do, or hope to do, that nurtures your spirit: people, places, activities. Think beyond prayer, church and Bible reading. List them all, then place each one on the worksheet.</p>
+      <form class="row" id="f1"><input id="i1" placeholder="e.g. Walking the dog at sunrise" aria-label="Something that delights you"><button class="solid">Add</button></form>
+      <div class="ideas" id="id1"></div>
+      <ul class="list" id="l1"></ul>
+    </div>
+    <div class="step" id="step2">
+      <div class="eyebrow">Step 2</div><h2>What pulls you away?</h2>
+      <p class="g">Activities to avoid, limit or eliminate because they pull you away from staying anchored in Christ, including commitments that take you beyond your limits.</p>
+      <form class="row" id="f2" style="grid-template-columns:minmax(0,1fr) 120px auto"><input id="i2" placeholder="e.g. Scrolling after 9pm" aria-label="Something that pulls you away"><select id="k2" aria-label="Action"><option>Limit</option><option>Avoid</option><option>Eliminate</option></select><button class="solid">Add</button></form>
+      <ul class="list" id="l2"></ul>
+    </div>
+    <div class="step" id="step3">
+      <div class="eyebrow">Step 3</div><h2>The challenging have-to's</h2>
+      <p class="g">What in the next 3–6 months will press on your rhythms? Caring for aging parents, a demanding season at work, a move, health issues. Name them so your rule fits real life.</p>
+      <form class="row" id="f3"><input id="i3" placeholder="e.g. Year-end reporting at work" aria-label="A have-to this season"><button class="solid">Add</button></form>
+      <ul class="list" id="l3"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
 #step4{background:var(--bed)}
 .wshead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:end;margin-bottom:22px}
 .wshead h2{font-size:clamp(28px,3.4vw,38px)}
@@ -117,40 +151,8 @@ button.solid{background:var(--vine);color:var(--bg)}
   </div>
 </section>
 
-<style>
-.steps .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
-.step h2{font-size:28px;margin-bottom:6px}
-.step p.g{color:var(--mute);margin:0 0 14px;max-width:62ch}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.list{list-style:none;margin:12px 0 0;padding:0}
-.list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
-.list li select{width:auto;min-height:38px;padding:4px 8px;font-size:14px}
-.ideas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.ideas button{min-height:36px;padding:4px 12px;font-size:14px;font-weight:500;border-color:var(--line);color:var(--mute)}
-.kind{font-size:13px;font-weight:700;color:var(--warn);white-space:nowrap}
-@media(max-width:820px){.steps .wrap{grid-template-columns:1fr}}
-</style>
-<section class="band steps">
+<section class="band steps s5">
   <div class="wrap">
-    <div class="step" id="step1">
-      <div class="eyebrow">Step 1</div><h2>What fills you with delight?</h2>
-      <p class="g">Everything you do, or hope to do, that nurtures your spirit: people, places, activities. Think beyond prayer, church and Bible reading. List them all, then place each one on the worksheet.</p>
-      <form class="row" id="f1"><input id="i1" placeholder="e.g. Walking the dog at sunrise" aria-label="Something that delights you"><button class="solid">Add</button></form>
-      <div class="ideas" id="id1"></div>
-      <ul class="list" id="l1"></ul>
-    </div>
-    <div class="step" id="step2">
-      <div class="eyebrow">Step 2</div><h2>What pulls you away?</h2>
-      <p class="g">Activities to avoid, limit or eliminate because they pull you away from staying anchored in Christ, including commitments that take you beyond your limits.</p>
-      <form class="row" id="f2" style="grid-template-columns:minmax(0,1fr) 120px auto"><input id="i2" placeholder="e.g. Scrolling after 9pm" aria-label="Something that pulls you away"><select id="k2" aria-label="Action"><option>Limit</option><option>Avoid</option><option>Eliminate</option></select><button class="solid">Add</button></form>
-      <ul class="list" id="l2"></ul>
-    </div>
-    <div class="step" id="step3">
-      <div class="eyebrow">Step 3</div><h2>The challenging have-to's</h2>
-      <p class="g">What in the next 3–6 months will press on your rhythms? Caring for aging parents, a demanding season at work, a move, health issues. Name them so your rule fits real life.</p>
-      <form class="row" id="f3"><input id="i3" placeholder="e.g. Year-end reporting at work" aria-label="A have-to this season"><button class="solid">Add</button></form>
-      <ul class="list" id="l3"></ul>
-    </div>
     <div class="step" id="step5">
       <div class="eyebrow">Step 5</div><h2>Step back and reflect</h2>
       <p class="g">Consider your worksheet as a whole.</p>
