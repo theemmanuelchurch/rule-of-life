@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule of Life builder</title>
+<meta name="claude:search" content="An interactive Rule of Life builder that walks through five reflective steps: listing what delights you, what to limit, the hard have-to's of the season, filling a four-part worksheet of prayer, rest, relationships and work around the love of God, and closing reflection questions. It looks like a green four-part worksheet joined to a center box with a live summary you can copy. Also called a spiritual rhythms planner or rule of life worksheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, warm, unhurried — a retreat workbook, not a productivity app
+   IDEA: a garden trellis; practices grow on it around the love of God at the center
+   PICTURE: the live worksheet — four beds on a lattice joined to the center
+   COLOUR and TYPE: white ground, deep vine green, leaf green, wood lattice, gold for joy; Young Serif + Figtree
+   LAYOUT: title, the worksheet as picture, then steps in a calm column, then the finished rule */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1711);--ink:light-dark(#16241a,#e6efe4);--mute:light-dark(#566357,#a4b3a5);--vine:light-dark(#1f5130,#9fd36a);--leaf:light-dark(#7cb83c,#6fa834);--bed:light-dark(#f1f6ec,#16241a);--line:light-dark(#d9e3d2,#2a3a2d);--wood:light-dark(#c89a63,#8c6a42);--gold:light-dark(#c98a06,#f0bb3c);--warn:light-dark(#8a3b12,#f2a77c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{resize:vertical;min-height:84px}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+button{cursor:pointer;min-height:44px;border-radius:6px;border:1.5px solid var(--vine);background:transparent;color:var(--vine);padding:8px 18px;font-weight:600}
+button.solid{background:var(--vine);color:var(--bg)}
+.x{border:0;min-height:36px;min-width:36px;padding:0;color:var(--mute);font-size:20px;line-height:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--vine);color:var(--bg)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 40px;align-items:end}
+.top h1{font-size:clamp(34px,5vw,52px)}
+.top p{margin:12px 0 0;max-width:60ch;opacity:.9}
+.season{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.season label{font-size:14px;font-weight:600}
+.season input,.season select{background:transparent;border-color:color-mix(in srgb,var(--bg) 45%,transparent);color:var(--bg);margin-top:4px}
+.season select option{color:#16241a}
+.season input::placeholder{color:color-mix(in srgb,var(--bg) 85%,transparent);opacity:1}
+.season .full{grid-column:1/-1}
+.seasonout{grid-column:1/-1;font-size:14px;opacity:.85}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.nav a{flex:none;color:var(--vine);text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:6px;border:1.5px solid var(--line)}
+.nav a:hover{border-color:var(--vine)}
+.nav a:first-child{margin-left:auto}.nav a:last-child{margin-right:auto}
+@media(max-width:820px){.top .wrap{grid-template-columns:1fr}.nav{position:static}}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>Rule of Life builder</h1>
+      <p>A Rule of Life is a trellis that helps you abide in Christ and grow more fruitful. Work through the five steps for your next 3–6 months, and keep God at the center of everything you do.</p>
+    </div>
+    <div class="season">
+      <label class="full">Your name<input id="nm" placeholder="Optional"></label>
+      <label>Season starts<input id="st" type="date"></label>
+      <label>Length<select id="mo"><option value="3">3 months</option><option value="4">4 months</option><option value="5">5 months</option><option value="6">6 months</option></select></label>
+      <div class="seasonout" id="so"></div>
+    </div>
+  </div>
+</header>
+<nav class="nav" aria-label="Steps">
+  <a href="#step1">Step 1 · Delights</a><a href="#step2">Step 2 · Limits</a><a href="#step3">Step 3 · Have-to's</a><a href="#step4">Step 4 · Worksheet</a><a href="#step5">Step 5 · Reflect</a><a href="#rule">Your rule</a>
+</nav>
+
+<style>
+#step4{background:var(--bed)}
+.wshead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:end;margin-bottom:22px}
+.wshead h2{font-size:clamp(28px,3.4vw,38px)}
+.eyebrow{font-size:14px;font-weight:700;color:var(--leaf);margin-bottom:6px}
+.focus{flex:1 1 340px;max-width:520px}
+.focus label{font-size:14px;font-weight:600;color:var(--mute)}
+.ws{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(150px,15vw,180px) clamp(20px,4vw,56px);padding:8px 0}
+.lattice{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.q{position:relative;background:var(--bg);border-radius:22px;border:1.5px solid var(--line);padding:0 18px 16px;box-shadow:0 10px 24px -18px rgba(20,60,30,.5);display:flex;flex-direction:column}
+.q h3{display:inline-block;align-self:flex-start;background:var(--leaf);color:#fff;font-family:Figtree,sans-serif;font-weight:700;font-size:15px;letter-spacing:.02em;padding:8px 18px;border-radius:0 0 14px 14px;margin:0 0 6px}
+.q .hint{font-size:14px;color:var(--mute);margin:4px 0 8px}
+.q ul{list-style:none;margin:0;padding:0;flex:1}
+.q li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.q li .lf{width:12px;height:12px;border-radius:0 12px 0 12px;background:var(--leaf)}
+.q li .fq{font-size:13px;color:var(--mute);white-space:nowrap}
+.joy{border:0;min-height:36px;min-width:36px;padding:0;font-size:19px;color:var(--line)}
+.joy.on{color:var(--gold)}
+.add{display:grid;grid-template-columns:minmax(0,1fr) 116px auto;gap:6px;margin-top:10px}
+.add button{padding:0 14px}
+.empty{color:var(--mute);font-size:14px;font-style:italic;padding:6px 0}
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(300px,42%);background:var(--vine);color:var(--bg);border-radius:28px;padding:14px 18px;text-align:center;z-index:2;box-shadow:0 14px 30px -14px rgba(10,40,20,.6)}
+.center h3{font-size:22px}
+.center small{display:block;opacity:.85;margin-bottom:8px}
+.center .rg{display:grid;gap:6px;text-align:left}.center .rg label{font-size:13px;font-weight:600;opacity:.9}
+.center input{background:transparent;border-color:color-mix(in srgb,var(--bg) 40%,transparent);color:var(--bg);font-size:15px;padding:7px 10px;min-height:38px;margin-top:2px}
+.center input::placeholder{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chk{font-size:14.5px;padding:8px 14px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line)}
+.chk.w{border-color:var(--warn);color:var(--warn)}
+.chk.ok{border-color:var(--leaf)}
+@media(max-width:760px){.ws{grid-template-columns:1fr;gap:16px}.center{position:static;transform:none;width:auto;order:-1}.lattice{display:none}}
+</style>
+<section class="band" id="step4">
+  <div class="wrap">
+    <div class="wshead">
+      <div><div class="eyebrow">Step 4</div><h2>Your Rule of Life worksheet</h2></div>
+      <div class="focus"><label for="fo">What is God inviting you to focus on in this season?</label><input id="fo" placeholder="e.g. Slowing down to be with Jesus before I lead others"></div>
+    </div>
+    <div class="ws" id="ws">
+      <svg class="lattice" id="lat" aria-hidden="true"></svg>
+      <div class="center">
+        <h3>Love of God</h3><small>Receive / Give</small>
+        <div class="rg"><label>Receive<input id="rcv" placeholder="e.g. Morning silence"></label><label>Give<input id="giv" placeholder="e.g. Noticing others"></label></div>
+      </div>
+    </div>
+    <div class="checks" id="checks" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.steps .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.step h2{font-size:28px;margin-bottom:6px}
+.step p.g{color:var(--mute);margin:0 0 14px;max-width:62ch}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.list{list-style:none;margin:12px 0 0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.list li select{width:auto;min-height:38px;padding:4px 8px;font-size:14px}
+.ideas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ideas button{min-height:36px;padding:4px 12px;font-size:14px;font-weight:500;border-color:var(--line);color:var(--mute)}
+.kind{font-size:13px;font-weight:700;color:var(--warn);white-space:nowrap}
+@media(max-width:820px){.steps .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band steps">
+  <div class="wrap">
+    <div class="step" id="step1">
+      <div class="eyebrow">Step 1</div><h2>What fills you with delight?</h2>
+      <p class="g">Everything you do, or hope to do, that nurtures your spirit: people, places, activities. Think beyond prayer, church and Bible reading. List them all, then place each one on the worksheet.</p>
+      <form class="row" id="f1"><input id="i1" placeholder="e.g. Walking the dog at sunrise" aria-label="Something that delights you"><button class="solid">Add</button></form>
+      <div class="ideas" id="id1"></div>
+      <ul class="list" id="l1"></ul>
+    </div>
+    <div class="step" id="step2">
+      <div class="eyebrow">Step 2</div><h2>What pulls you away?</h2>
+      <p class="g">Activities to avoid, limit or eliminate because they pull you away from staying anchored in Christ, including commitments that take you beyond your limits.</p>
+      <form class="row" id="f2" style="grid-template-columns:minmax(0,1fr) 120px auto"><input id="i2" placeholder="e.g. Scrolling after 9pm" aria-label="Something that pulls you away"><select id="k2" aria-label="Action"><option>Limit</option><option>Avoid</option><option>Eliminate</option></select><button class="solid">Add</button></form>
+      <ul class="list" id="l2"></ul>
+    </div>
+    <div class="step" id="step3">
+      <div class="eyebrow">Step 3</div><h2>The challenging have-to's</h2>
+      <p class="g">What in the next 3–6 months will press on your rhythms? Caring for aging parents, a demanding season at work, a move, health issues. Name them so your rule fits real life.</p>
+      <form class="row" id="f3"><input id="i3" placeholder="e.g. Year-end reporting at work" aria-label="A have-to this season"><button class="solid">Add</button></form>
+      <ul class="list" id="l3"></ul>
+    </div>
+    <div class="step" id="step5">
+      <div class="eyebrow">Step 5</div><h2>Step back and reflect</h2>
+      <p class="g">Consider your worksheet as a whole.</p>
+      <div id="refl" style="display:grid;gap:12px"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.remind{background:var(--bed)}
+.remind .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 48px}
+.remind h2{font-size:28px}
+.remind ol{margin:0;padding-left:1.3em;display:grid;gap:8px}
+.slider{margin-top:18px}.slider input{padding:0;border:0;accent-color:var(--vine)}
+.slider .ends{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+#strout{font-weight:600;color:var(--vine);margin-top:6px}
+@media(max-width:820px){.remind .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band remind">
+  <div class="wrap">
+    <div>
+      <h2>Remember as you build</h2>
+      <div class="slider"><label for="str" style="font-weight:600">How much structure do you need?</label><input id="str" type="range" min="0" max="100" step="25"><div class="ends"><span>A little</span><span>A lot</span></div><div id="strout"></div></div>
+    </div>
+    <ol>
+      <li>Listen to your heart's desires. God often speaks to us through them.</li>
+      <li>Include some joy, play and fun. Mark those practices with the star.</li>
+      <li>Take baby steps. Don't make your rule impossible to follow.</li>
+      <li>Give yourself grace to experiment and find the yoke that fits this season. The trellis is meant to free you, not enslave you. Reject perfectionism.</li>
+      <li>Work out how much structure you need. Some people thrive on set times; for others an open-ended daily commitment keeps prayer a blessing, not a chore.</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+#rule .wrap{max-width:820px}
+#rule h2{font-size:clamp(30px,4vw,42px)}
+.card{border:1.5px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,40px);margin-top:18px}
+.card h3{font-size:21px;color:var(--vine);margin:22px 0 6px}
+.card h3:first-child{margin-top:0}
+.card ul{margin:0;padding-left:1.2em}
+.card p{margin:0}
+.meta{color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+#msg{font-size:14px;color:var(--mute)}
+#fallback{display:none;margin-top:12px;min-height:200px;font-size:14px}
+.dlg{display:none;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border:1.5px solid var(--warn);border-radius:14px;color:var(--warn)}
+</style>
+<section class="band" id="rule">
+  <div class="wrap">
+    <h2>Your Rule of Life</h2>
+    <p class="meta" id="smpl" style="margin:8px 0 0"></p>
+    <div class="card" id="out"></div>
+    <div class="acts">
+      <button class="solid" id="cp">Copy as text</button>
+      <button id="ex">Load example</button>
+      <button id="rs">Start fresh</button>
+      <span id="msg" aria-live="polite"></span>
+    </div>
+    <div class="dlg" id="dlg"><span>Clear everything on this page?</span><button id="yes" style="border-color:var(--warn);color:var(--warn)">Clear it</button><button id="no">Keep</button></div>
+    <textarea id="fallback" readonly aria-label="Your rule as text"></textarea>
+    <p class="meta" style="font-size:14px;margin-top:22px">Your entries are kept only in this browser. Based on the Emotionally Healthy Discipleship Rule of Life workbook.</p>
+  </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const Q=[{k:'prayer',n:'Prayer',h:'Scripture, silence, the Daily Office, study'},{k:'rest',n:'Rest',h:'Sabbath, play, simplicity, care for your body'},{k:'rel',n:'Relationships',h:'Family, friends, community, emotional health'},{k:'work',n:'Work',h:'Your work and service as worship'}];
+const FQ=['Daily','Weekly','Monthly','This season'];
+const REF=[['challenge','What do you think will be your biggest challenge?'],['start','What is the one thing you sense the Holy Spirit directing you to start doing now?'],['stop','What might be one thing you want to stop doing?'],['who','Is there someone you can invite to encourage you in making these changes?']];
+const IDEAS=['Gardening','Walking the dog','Being in nature','Talking with close friends','Cooking','Painting','Music','Reading','Long meals','Exercise'];
+const STR=['Very open: a daily commitment, how and when varies','Mostly open, with one or two anchors','A balance of set times and freedom','Mostly set times and places','Detailed: set times for each practice'];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const blank=()=>({nm:'',st:today(),mo:'3',fo:'',rcv:'',giv:'',str:50,d:[],a:[],h:[],q:{prayer:[],rest:[],rel:[],work:[]},r:{},sample:false});
+const example=()=>({...blank(),sample:true,fo:'Slowing down to be with Jesus rather than doing for Jesus',rcv:'Morning silence, 10 min',giv:'Noticing people I usually rush past',
+ d:['Walking the dog at sunrise','Coffee with Mark on Fridays','Cooking Sunday dinner','Hiking with the kids'],
+ a:[{t:'Phone in bed after 9:30pm',k:'Eliminate'},{t:'Saying yes to every evening meeting',k:'Limit'},{t:'News first thing in the morning',k:'Avoid'}],
+ h:['Mom’s surgery and recovery in February','Budget season at work through March'],
+ q:{prayer:[{t:'Daily Office, morning and midday',f:'Daily',j:false},{t:'Read a Gospel slowly',f:'Daily',j:false},{t:'Half-day of silence',f:'This season',j:false}],
+    rest:[{t:'24-hour Sabbath, Sat 6pm to Sun 6pm',f:'Weekly',j:false},{t:'Walking the dog at sunrise',f:'Daily',j:true}],
+    rel:[{t:'Cooking Sunday dinner',f:'Weekly',j:true},{t:'Date night',f:'Weekly',j:true},{t:'Coffee with Mark',f:'Weekly',j:false}],
+    work:[{t:'Pause and pray before each meeting',f:'Daily',j:false},{t:'Leave the office by 6pm',f:'Daily',j:false}]},
+ r:{challenge:'Keeping Sabbath during budget season',start:'Ten minutes of silence before I open email',stop:'Evening scrolling',who:'Mark, at our Friday coffee'}});
+let S;try{S=JSON.parse(localStorage.getItem('rol-v1'))}catch(e){}
+if(!S||!S.q)S=example();
+const save=()=>{try{localStorage.setItem('rol-v1',JSON.stringify(S))}catch(e){}};
+
+// season & simple fields
+const bindv=(id,key)=>{const el=$(id);el.value=S[key]??'';el.addEventListener('input',()=>{S[key]=el.value;touch()})};
+const touch=()=>{S.sample=false;save();renderOut();renderChecks();renderSeason()};
+const renderSeason=()=>{const p=(S.st||today()).split('-').map(Number);if(p.length<3){$('so').textContent='';return}const s=new Date(p[0],p[1]-1,p[2]),e=new Date(p[0],p[1]-1+Number(S.mo),p[2]);const f=d=>d.toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'});$('so').textContent='This season runs '+f(s)+' to '+f(e)+'.'};
+
+// worksheet
+const ws=$('ws');
+ws.insertAdjacentHTML('beforeend',Q.map(q=>`<div class="q" data-q="${q.k}"><h3>${q.n.toUpperCase()}</h3><div class="hint">${q.h}</div><ul></ul><form class="add"><input placeholder="Add a practice" aria-label="Add a ${q.n} practice"><select aria-label="How often">${FQ.map(f=>`<option>${f}</option>`).join('')}</select><button class="solid" aria-label="Add">+</button></form></div>`).join(''));
+const renderQ=()=>{for(const q of Q){const ul=ws.querySelector(`[data-q=${q.k}] ul`),L=S.q[q.k];ul.innerHTML=L.length?L.map((p,i)=>`<li><span class="lf"></span><span>${esc(p.t)}</span><span class="fq">${esc(p.f)}</span><span><button class="joy ${p.j?'on':''}" data-i="${i}" title="Joy, play or fun" aria-label="Mark as joy" aria-pressed="${p.j}">★</button><button class="x" data-i="${i}" aria-label="Remove">×</button></span></li>`).join(''):'<li class="empty" style="display:block">Nothing here yet.</li>'}drawLat()};
+ws.addEventListener('submit',e=>{e.preventDefault();const box=e.target.closest('.q'),inp=e.target.querySelector('input'),t=inp.value.trim();if(!t)return;S.q[box.dataset.q].push({t,f:e.target.querySelector('select').value,j:false});inp.value='';renderQ();touch();inp.focus()});
+ws.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const L=S.q[b.closest('.q').dataset.q],i=+b.dataset.i;if(b.classList.contains('joy'))L[i].j=!L[i].j;else L.splice(i,1);renderQ();touch()});
+const lat=$('lat');
+const drawLat=()=>{const W=ws.clientWidth,H=ws.clientHeight;if(!W)return;
+ const cx=W/2,cy=H/2,qs=[...ws.querySelectorAll('.q')].map(q=>{const r=q.getBoundingClientRect(),o=ws.getBoundingClientRect();return[r.left-o.left+r.width/2,r.top-o.top+r.height/2]});
+ lat.innerHTML=`<g stroke="var(--leaf)" stroke-width="5" stroke-linecap="round">${qs.map(([x,y])=>`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`).join('')}</g>`};
+const ro=new ResizeObserver(drawLat);ro.observe(ws);
+
+// steps 1-3
+$('id1').innerHTML=IDEAS.map(t=>`<button type="button">+ ${t}</button>`).join('');
+$('id1').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.textContent.slice(2);if(!S.d.includes(t)){S.d.push(t);renderLists();touch()}};
+const placeSel=i=>`<select data-i="${i}" aria-label="Place on worksheet"><option value="">Place on…</option>${Q.map(q=>`<option value="${q.k}">${q.n}</option>`).join('')}</select>`;
+const placed=t=>Q.find(q=>S.q[q.k].some(p=>p.t===t));
+const renderLists=()=>{
+ $('l1').innerHTML=S.d.map((t,i)=>{const p=placed(t);return`<li><span>${esc(t)}</span>${p?`<span class="fq" style="color:var(--leaf);font-size:13px;font-weight:600">In ${p.n}</span>`:placeSel(i)}<button class="x" data-i="${i}" aria-label="Remove">×</button></li>`}).join('');
+ $('l2').innerHTML=S.a.map((a,i)=>`<li><span>${esc(a.t)}</span><span class="kind">${esc(a.k)}</span><button class="x" data-i="${i}" aria-label="Remove">×</button></li>`).join('');
+ $('l3').innerHTML=S.h.map((t,i)=>`<li style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(t)}</span><button class="x" data-i="${i}" aria-label="Remove">×</button></li>`).join('')};
+const addF=(f,fn)=>$(f).addEventListener('submit',e=>{e.preventDefault();fn();renderLists();touch()});
+addF('f1',()=>{const t=$('i1').value.trim();if(t)S.d.push(t);$('i1').value=''});
+addF('f2',()=>{const t=$('i2').value.trim();if(t)S.a.push({t,k:$('k2').value});$('i2').value=''});
+addF('f3',()=>{const t=$('i3').value.trim();if(t)S.h.push(t);$('i3').value=''});
+const rm=(id,arr)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button.x');if(!b)return;S[arr].splice(+b.dataset.i,1);renderLists();touch()});
+rm('l1','d');rm('l2','a');rm('l3','h');
+$('l1').addEventListener('change',e=>{const s=e.target;if(!s.value)return;S.q[s.value].push({t:S.d[+s.dataset.i],f:'Weekly',j:true});renderQ();renderLists();touch()});
+
+// step 5
+const refl=$('refl');
+refl.innerHTML=REF.map(([k,q])=>`<label style="font-weight:600">${q}<textarea data-k="${k}" style="margin-top:6px;font-weight:400"></textarea></label>`).join('');
+const fillRefl=()=>refl.querySelectorAll('textarea').forEach(t=>t.value=S.r[t.dataset.k]||'');
+refl.addEventListener('input',e=>{S.r[e.target.dataset.k]=e.target.value;touch()});
+
+// structure
+const str=$('str');const showStr=()=>$('strout').textContent=STR[Math.round(S.str/25)];
+str.addEventListener('input',()=>{S.str=+str.value;showStr();touch()});
+
+// checks
+const renderChecks=()=>{const all=Q.flatMap(q=>S.q[q.k]),daily=all.filter(p=>p.f==='Daily').length,c=[];
+ const emptyQ=Q.filter(q=>!S.q[q.k].length).map(q=>q.n);
+ c.push(emptyQ.length?['w','Still empty: '+emptyQ.join(', ')]:['ok','Every area has at least one practice']);
+ c.push(all.some(p=>p.j)?['ok','Includes joy, play or fun']:['w','No joy yet. Star something playful']);
+ c.push(daily>5?['w',daily+' daily practices. Consider baby steps']:['ok',daily+' daily practice'+(daily===1?'':'s')]);
+ if(S.h.length&&all.length>12)c.push(['w','Heavy season ahead and '+all.length+' practices. Is this yoke light?']);
+ c.push((S.r.who||'').trim()?['ok','Someone to encourage you']:['w','Who will encourage you? (Step 5)']);
+ $('checks').innerHTML=c.map(([k,t])=>`<span class="chk ${k}">${k==='ok'?'✓ ':''}${esc(t)}</span>`).join('')};
+
+// output
+const asText=()=>{const L=[];L.push('MY RULE OF LIFE'+(S.nm?' — '+S.nm:''));L.push($('so').textContent);if(S.fo)L.push('Focus this season: '+S.fo);
+ L.push('','LOVE OF GOD','Receive: '+(S.rcv||'—'),'Give: '+(S.giv||'—'));
+ for(const q of Q){L.push('',q.n.toUpperCase());S.q[q.k].forEach(p=>L.push('• '+p.t+' ('+p.f+')'+(p.j?' ★':'')))}
+ if(S.a.length){L.push('','TO AVOID, LIMIT OR ELIMINATE');S.a.forEach(a=>L.push('• '+a.k+': '+a.t))}
+ if(S.h.length){L.push('','HAVE-TO’S THIS SEASON');S.h.forEach(h=>L.push('• '+h))}
+ L.push('','REFLECTION');REF.forEach(([k,q])=>{if(S.r[k])L.push(q,'  '+S.r[k])});
+ L.push('','Structure: '+STR[Math.round(S.str/25)]);return L.join('\n')};
+const renderOut=()=>{
+ const sec=(h,items)=>items.length?`<h3>${h}</h3><ul>${items.join('')}</ul>`:'';
+ $('smpl').textContent=S.sample?'Showing an example rule. Edit anything above, or choose Start fresh.':'';
+ $('out').innerHTML=`<p class="meta">${esc(S.nm?S.nm+' · ':'')}${esc($('so').textContent)}</p>${S.fo?`<h3>Focus this season</h3><p>${esc(S.fo)}</p>`:''}
+ <h3>Love of God</h3><p><strong>Receive:</strong> ${esc(S.rcv||'—')}<br><strong>Give:</strong> ${esc(S.giv||'—')}</p>
+ ${Q.map(q=>sec(q.n,S.q[q.k].map(p=>`<li>${esc(p.t)} <span class="meta">· ${esc(p.f)}</span>${p.j?' <span style="color:var(--gold)">★</span>':''}</li>`))).join('')}
+ ${sec('To avoid, limit or eliminate',S.a.map(a=>`<li><strong>${esc(a.k)}:</strong> ${esc(a.t)}</li>`))}
+ ${sec('Have-to’s this season',S.h.map(h=>`<li>${esc(h)}</li>`))}
+ ${sec('Reflection',REF.filter(([k])=>S.r[k]).map(([k,q])=>`<li><span class="meta">${esc(q)}</span><br>${esc(S.r[k])}</li>`))}
+ <h3>Structure</h3><p>${esc(STR[Math.round(S.str/25)])}</p>`};
+
+$('cp').onclick=async()=>{const t=asText();try{await navigator.clipboard.writeText(t);$('msg').textContent='Copied.'}catch(e){const f=$('fallback');f.value=t;f.style.display='block';f.select();$('msg').textContent='Select the text below and copy it.'}};
+$('ex').onclick=()=>{S=example();save();all();$('msg').textContent='Example loaded.'};
+$('rs').onclick=()=>{$('dlg').style.display='flex'};
+$('no').onclick=()=>{$('dlg').style.display='none'};
+$('yes').onclick=()=>{S=blank();save();all();$('dlg').style.display='none';$('msg').textContent='Cleared. Begin with Step 1.'};
+
+const fields=[['nm','nm'],['st','st'],['mo','mo'],['fo','fo'],['rcv','rcv'],['giv','giv']];
+fields.forEach(([id,k])=>{$(id).addEventListener('input',()=>{S[k]=$(id).value;touch()})});
+const all=()=>{fields.forEach(([id,k])=>$(id).value=S[k]??'');str.value=S.str;showStr();fillRefl();renderQ();renderLists();renderSeason();renderOut();renderChecks()};
+all();
+}
+</script>
+</body>
+</html>
