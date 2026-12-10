@@ -59,7 +59,7 @@ button.solid{background:var(--vine);color:var(--bg)}
   </div>
 </header>
 <nav class="nav" aria-label="Steps">
-  <a href="#step1">Step 1 · Delights</a><a href="#step2">Step 2 · Limits</a><a href="#step3">Step 3 · Have-to's</a><a href="#step4">Step 4 · Worksheet</a><a href="#step5">Step 5 · Reflect</a><a href="#rule">Your rule</a>
+  <a href="#step1"><span class="sn">Step 1 · </span>Delights</a><a href="#step2"><span class="sn">Step 2 · </span>Limits</a><a href="#step3"><span class="sn">Step 3 · </span>Have-to's</a><a href="#step4"><span class="sn">Step 4 · </span>Worksheet</a><a href="#step5"><span class="sn">Step 5 · </span>Reflect</a><a href="#rule">Your rule</a>
 </nav>
 
 <style>
@@ -72,6 +72,7 @@ button.solid{background:var(--vine);color:var(--bg)}
 .list li select{width:auto;min-height:38px;padding:4px 8px;font-size:14px}
 .ideas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .ideas button{min-height:36px;padding:4px 12px;font-size:14px;font-weight:500;border-color:var(--line);color:var(--mute)}
+.r3{grid-template-columns:minmax(0,1fr) 120px auto}
 .kind{font-size:13px;font-weight:700;color:var(--warn);white-space:nowrap}
 .steps .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}
 .s5 .wrap{grid-template-columns:1fr}
@@ -89,7 +90,7 @@ button.solid{background:var(--vine);color:var(--bg)}
     <div class="step" id="step2">
       <div class="eyebrow">Step 2</div><h2>What pulls you away?</h2>
       <p class="g">Activities to avoid, limit or eliminate because they pull you away from staying anchored in Christ, including commitments that take you beyond your limits.</p>
-      <form class="row" id="f2" style="grid-template-columns:minmax(0,1fr) 120px auto"><input id="i2" placeholder="e.g. Scrolling after 9pm" aria-label="Something that pulls you away"><select id="k2" aria-label="Action"><option>Limit</option><option>Avoid</option><option>Eliminate</option></select><button class="solid">Add</button></form>
+      <form class="row r3" id="f2"><input id="i2" placeholder="e.g. Scrolling after 9pm" aria-label="Something that pulls you away"><select id="k2" aria-label="Action"><option>Limit</option><option>Avoid</option><option>Eliminate</option></select><button class="solid">Add</button></form>
       <ul class="list" id="l2"></ul>
     </div>
     <div class="step" id="step3">
@@ -108,6 +109,7 @@ button.solid{background:var(--vine);color:var(--bg)}
 .eyebrow{font-size:14px;font-weight:700;color:var(--leaf);margin-bottom:6px}
 .focus{flex:1 1 340px;max-width:520px}
 .focus label{font-size:14px;font-weight:600;color:var(--mute)}
+.focus textarea{min-height:0;resize:none;margin-top:4px}
 .ws{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:224px clamp(20px,4vw,56px);padding:8px 0}
 .lattice{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .q{position:relative;background:var(--bg);border-radius:22px;border:1.5px solid var(--line);padding:0 18px 16px;box-shadow:0 10px 24px -18px rgba(20,60,30,.5);display:flex;flex-direction:column}
@@ -142,11 +144,11 @@ button.solid{background:var(--vine);color:var(--bg)}
  .eyebrow,.add,.hint,.pnote,.lattice,.x,.joy:not(.on){display:none!important}
  .joy.on{min-height:0;min-width:0;color:#b07800}
  .focus{max-width:none;margin-top:10pt}
- .focus input,.center input{border:0;border-bottom:1px solid #999;border-radius:0;padding:2pt 0;min-height:0}
+ .focus textarea,.center input{border:0;border-bottom:1px solid #999;border-radius:0;padding:2pt 0;min-height:0}
  .center input{border-color:rgba(255,255,255,.7);color:#fff}
- .center input::placeholder,.focus input::placeholder{color:transparent}
+ .center input::placeholder,.focus textarea::placeholder{color:transparent}
  .ws{grid-template-columns:1fr 1fr!important;gap:150pt 18pt!important;padding:0}
- .q{box-shadow:none;border:1.5pt solid #7cb83c;min-height:3in;break-inside:avoid}
+ .q{box-shadow:none;border:1.5pt solid #7cb83c;min-height:2.75in;break-inside:avoid}
  .q li{padding:3pt 0}.q li.empty{visibility:hidden}
  .q h3,.center{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .center{position:absolute!important;transform:translate(-50%,-50%)!important;width:2.6in!important;box-shadow:none}
@@ -157,7 +159,7 @@ button.solid{background:var(--vine);color:var(--bg)}
   <div class="wrap">
     <div class="wshead">
       <div><div class="eyebrow">Step 4</div><h2>Your Rule of Life worksheet</h2><p class="ponly" id="pmeta"></p></div>
-      <div class="focus"><label for="fo">What is God inviting you to focus on in this season?</label><input id="fo" placeholder="e.g. Slowing down to be with Jesus before I lead others"></div>
+      <div class="focus"><label for="fo">What is God inviting you to focus on in this season?</label><textarea id="fo" rows="2" placeholder="e.g. Slowing down to be with Jesus before I lead others"></textarea></div>
     </div>
     <div class="ws" id="ws">
       <svg class="lattice" id="lat" aria-hidden="true"></svg>
@@ -233,6 +235,17 @@ button.solid{background:var(--vine);color:var(--bg)}
   </div>
 </section>
 
+<style>
+@media screen and (max-width:600px){
+ .nav{flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px}.nav a{margin:0!important;padding:6px 12px;font-size:14px;min-height:36px;display:flex;align-items:center}.nav .sn{display:none}
+ .r3,.add{grid-template-columns:minmax(0,1fr) auto!important}.r3 input,.add input{grid-column:1/-1}
+ .q{padding:0 14px 14px}
+ .q li{grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-areas:"l t a" "l f a";row-gap:0!important}
+ .q li .lf{grid-area:l;align-self:start;margin-top:6px}.q li>span:nth-child(2){grid-area:t}.q li .fq{grid-area:f}.q li>span:last-child{grid-area:a}
+ .q li.empty{display:block}
+ .band{padding-inline:16px}
+}
+</style>
 <script>
 {
 const $=id=>document.getElementById(id);
